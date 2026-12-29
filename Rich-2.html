@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rihanna Gali — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --surface-2: #222634;
+      --text: #f3f4f8;
+      --muted: #a6adc8;
+      --accent: #e879f9;
+      --accent-2: #38bdf8;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Logo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 17, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    /* Hero / Home */
+    .hero {
+      display: grid;
+      gap: 20px;
+      padding-top: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(232, 121, 249, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #090b10;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 12px;
+    }
+
+    /* Container Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    /* Contact Apps */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .social-link {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .social-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .social-icon--sm {
+      width: 18px;
+      height: 18px;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .contact-form {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    button[type="submit"] {
+      width: fit-content;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #090b10;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-icon-link {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .footer-icon-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared SVG Icon Definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F58529"/>
+        <stop offset="50%" stop-color="#DD2A7B"/>
+        <stop offset="100%" stop-color="#8134AF"/>
+      </linearGradient>
+      <g id="icon-youtube">
+        <path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/>
+        <path fill="#FFFFFF" d="M9.6 15.5V8.5l6.3 3.5-6.3 3.5Z"/>
+      </g>
+      <g id="icon-facebook">
+        <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.8v-8.4H7V12h3.1V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2V8h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.4h-2.8v8.4A12 12 0 0 0 24 12Z"/>
+      </g>
+      <g id="icon-twitter">
+        <path fill="#1DA1F2" d="M23.6 4.8a9.7 9.7 0 0 1-2.8.8 4.9 4.9 0 0 0 2.1-2.7 9.8 9.8 0 0 1-3.1 1.2A4.9 4.9 0 0 0 11.5 8.6a13.9 13.9 0 0 1-10.1-5.1 4.9 4.9 0 0 0 1.5 6.5 4.8 4.8 0 0 1-2.2-.6v.1a4.9 4.9 0 0 0 3.9 4.8 4.9 4.9 0 0 1-2.2.1 4.9 4.9 0 0 0 4.6 3.4A9.8 9.8 0 0 1 0 19.8a13.9 13.9 0 0 0 7.5 2.2c9 0 14-7.5 14-14v-.6a10 10 0 0 0 2.1-2.6Z"/>
+      </g>
+      <g id="icon-instagram">
+        <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad)"/>
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.3" fill="#FFFFFF"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="logo" href="#home" aria-label="Rihanna Gali Home">
+        <span class="logo-mark">Ř</span>
+        <span>Rihanna Gali</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <a class="nav-btn" href="#home">Home</a>
+        <a class="nav-btn" href="#about">About</a>
+        <a class="nav-btn" href="#container">Container</a>
+        <a class="nav-btn" href="#blog">Blog</a>
+        <a class="nav-btn" href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <span class="badge">Official Portfolio</span>
+      <h1>Hi, I’m Rihanna Gali.</h1>
+      <p>
+        Creator, storyteller, and builder sharing projects, ideas, and everyday notes.
+        Explore my work inside the Container or read my latest posts in the Blog.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#container">Open Container</a>
+      </div
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I’m Rihanna Gali. This space brings together the things I make, the lessons I pick up,
+        and the channels where you can follow along. Replace this paragraph with your bio,
+        skills, or background whenever you’re ready.
+      </p>
+    </section>
+
+    <!-- CONTAINER -->
+    <section id="container">
+      <h2>Container</h2>
+      <p>A curated container for featured projects, media drops, and collections.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Featured</span>
+          <h3>Project Alpha</h3>
+          <p>Short summary of a flagship build, design, or campaign.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Media</span>
+          <h3>Visual Archive</h3>
+          <p>A collection of photography, edits, or creative experiments.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Tools</span>
+          <h3>Resource Kit</h3>
+          <p>Templates, notes, or scripts you want to share with visitors.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <h2>Blog</h2>
+      <p>Thoughts, tutorials, and behind-the-scenes updates.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Post 01</span>
+          <h3>Launching My New Portfolio</h3>
+          <p>Why I wanted a clean home base with a custom RG mark and direct links.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Post 02</span>
+          <h3>What’s Inside My Workflow</h3>
+          <p>Tools, habits, and small routines that keep creative projects moving.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Find me across these platforms or send a direct note below.</p>
+
+      
+      </div>
+
+
+  <footer>
+    <div class="footer-wrap">
+      <span>© <span id="year"></span> Rihanna Gali. All rights reserved.</span>
+      <div class="footer-socials" aria-label="Footer Social Links">
+        <a class="footer-icon-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg class="social-icon social-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-youtube"/></svg>
+        </a>
+        <a class="footer-icon-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg class="social-icon social-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-facebook"/></svg>
+        </a>
+        <a class="footer-icon-link" href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <svg class="social-icon social-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-twitter"/></svg>
+        </a>
+        <a class="footer-icon-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg class="social-icon social-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("formStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Thanks, Rihanna Gali’s contact form preview received your message (connect a backend or Formspree to send real emails).";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
